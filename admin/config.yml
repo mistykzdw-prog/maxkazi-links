@@ -1,0 +1,74 @@
+# ============================================================
+# 后台配置：部署后请替换下面这处占位符
+#   YOUR_GITHUB_OAUTH_CLIENT_ID  -> GitHub OAuth App 的 Client ID
+# 仓库已填为 mistykzdw-prog/maxkazi-links，无需再改。
+# 具体步骤见文末说明。
+# ============================================================
+
+backend:
+  name: github
+  repo: mistykzdw-prog/maxkazi-links
+  branch: main
+  auth_type: pkce
+  app_id: YOUR_GITHUB_OAUTH_CLIENT_ID
+
+# 上传图片会提交到仓库的 images 目录（当前表单未启用图片上传，保留备用）
+media_folder: "images"
+public_folder: "/images"
+
+site_url: ""
+
+collections:
+  - name: "site"
+    label: "网站内容"
+    files:
+      - label: "主页内容"
+        name: "data"
+        file: "data.json"
+        format: json
+        fields:
+          - label: "个人资料"
+            name: "profile"
+            widget: object
+            fields:
+              - { label: "名字（浏览器标题）", name: "name", widget: string }
+              - { label: "大标题 · 上行", name: "titleTop", widget: string }
+              - { label: "大标题 · 下行", name: "titleBottom", widget: string }
+              - { label: "顶部胶囊文字", name: "urlPill", widget: string }
+              - label: "圆形印章文字（每行一个词）"
+                name: "stampText"
+                widget: text
+                hint: "三行英文，用回车换行"
+              - { label: "署名胶囊", name: "handle", widget: string }
+              - { label: "副标题", name: "role", widget: string }
+              - label: "简介"
+                name: "bio"
+                widget: text
+                hint: "可换行，对应页面中段的两行文字"
+              - { label: "底部落款", name: "footer", widget: string }
+
+          - label: "社交链接"
+            name: "socials"
+            widget: list
+            hint: "对应 FOLLOW ME 下方的文字链接"
+            fields:
+              - { label: "显示文字", name: "label", widget: string }
+              - { label: "链接地址", name: "url", widget: string }
+
+          - label: "资源链接"
+            name: "links"
+            widget: list
+            hint: "对应资源清单里的编号卡片；可增删、拖动排序"
+            fields:
+              - { label: "标题", name: "title", widget: string }
+              - { label: "说明", name: "desc", widget: string }
+              - { label: "链接地址", name: "url", widget: string }
+
+# ============================================================
+# GitHub OAuth App 设置步骤：
+# 1. GitHub -> Settings -> Developer settings -> OAuth Apps -> New OAuth App
+# 2. Application name 随意；Homepage URL 填 https://你的域名/
+# 3. Authorization callback URL 填 https://你的域名/admin/
+# 4. 注册后把 Client ID 填到上面的 app_id
+# 5. 如需别人也能登录后台，到 Settings -> Git 里把对应账号加为仓库协作者
+# ============================================================

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容管理 · 卡子大丸</title>
+  <style>
+    html, body { margin: 0; min-height: 100%; background: #f6f3ec; }
+    #loading {
+      display: grid; place-items: center; min-height: 100vh;
+      font-family: "Comic Sans MS", "Microsoft YaHei", sans-serif;
+      color: #4a4540; font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">正在加载内容管理后台…</div>
+  <script src="https://unpkg.com/decap-cms@3/dist/decap-cms.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var el = document.getElementById('loading');
+      if (el) el.remove();
+    });
+  </script>
+</body>
+</html>

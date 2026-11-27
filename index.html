@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9e9ea">
+  <title>卡子大丸 - 游戏资源库</title>
+  <meta name="description" content="单机 / 安卓 / 怀旧 / 模拟器 / 工具，游戏资源导航。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="stamp"><span id="stampText">GAME<br>RESOURCE<br>HUB</span></div>
+        <p class="url-pill" id="urlPill">link3.cc/maxkazi</p>
+
+        <h1 class="title"><span class="t1" id="titleTop">卡子</span><span class="t2" id="titleBottom">大丸</span></h1>
+        <p class="subtitle" id="role">游戏资源库</p>
+        <p class="by-pill" id="handle">by: maxkazi</p>
+
+        <svg class="flower f1" viewBox="0 0 40 40" aria-hidden="true"><g fill="#f2d3d1" stroke="#4a4540" stroke-width="2"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="6" fill="#f0cd8e" stroke="#4a4540" stroke-width="2"/></svg>
+        <svg class="flower f2" viewBox="0 0 40 40" aria-hidden="true"><g fill="#d7e6cf" stroke="#4a4540" stroke-width="2"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="6" fill="#f2d3d1" stroke="#4a4540" stroke-width="2"/></svg>
+        <svg class="star s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 12.2L37 15l-9.2 7.8L31 36 20 29.3 9 36l3.2-13.2L3 15l12.4-.8z" fill="#f5e2a6" stroke="#4a4540" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="star s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 12.2L37 15l-9.2 7.8L31 36 20 29.3 9 36l3.2-13.2L3 15l12.4-.8z" fill="#f5e2a6" stroke="#4a4540" stroke-width="2" stroke-linejoin="round"/></svg>
+
+        <svg class="scene" viewBox="0 0 520 170" role="img" aria-label="云朵、月亮、小房子和山丘的手绘插画">
+          <g fill="#fffdf7" stroke="#4a4540" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M40 62c-11 0-19-8-19-18 0-9 7-16 16-17 4-10 13-17 24-17 13 0 24 8 28 19 3-1 5-2 8-2 10 0 18 8 18 17 0 10-7 18-18 18z"/>
+          </g>
+          <path d="M432 18c-15 7-21 24-14 37 7 14 24 20 37 13-9 2-19-2-24-12-5-9-4-21 1-38z" fill="#f4dfa3" stroke="#4a4540" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M0 130q72-40 148-5t150-7q72-32 148 5t74-9v56H0z" fill="#bfd8b2" stroke="#4a4540" stroke-width="2.5" stroke-linejoin="round"/>
+          <g stroke="#4a4540" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M76 92v-14h12v9" fill="#e3a9a0"/>
+            <path d="M68 101l34-27 34 27v29H68z" fill="#f1dcc6"/>
+            <path d="M62 102l40-33 40 33" fill="#e3a9a0"/>
+            <rect x="95" y="113" width="16" height="17" fill="#d8b48f"/>
+            <rect x="76" y="108" width="12" height="12" fill="#fffdf7"/>
+          </g>
+          <g stroke="#4a4540" stroke-width="2.5" stroke-linejoin="round" fill="#8fb883">
+            <path d="M402 124l19-42 19 42z"/><path d="M406 107l15-33 15 33z"/>
+            <path d="M446 128l16-34 16 34z"/>
+          </g>
+          <g stroke="#4a4540" stroke-width="2" fill="#fffdf7">
+            <circle cx="180" cy="132" r="5"/><circle cx="214" cy="124" r="5"/><circle cx="248" cy="133" r="5"/>
+          </g>
+          <g fill="#f0cd8e"><circle cx="180" cy="132" r="2"/><circle cx="214" cy="124" r="2"/><circle cx="248" cy="133" r="2"/></g>
+          <circle cx="330" cy="52" r="3" fill="#e3a9a0"/>
+          <circle cx="356" cy="66" r="2.5" fill="#4a4540"/>
+        </svg>
+      </div>
+    </header>
+
+    <main class="body">
+      <div class="body-inner">
+        <p class="bio" id="bio"></p>
+
+        <div class="find-me"><span>FOLLOW ME</span><nav id="socials" aria-label="社交账号"></nav></div>
+
+        <div class="section-head"><span>CONTENTS / 资源清单</span><span id="linkCount"></span></div>
+        <div class="links" id="links"></div>
+
+        <footer class="foot" id="footer"></footer>
+      </div>
+    </main>
+  </div>
+
+  <button class="share" id="shareBtn" type="button">分享此页 ↗</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

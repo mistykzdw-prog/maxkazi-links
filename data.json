@@ -1,0 +1,27 @@
+{
+  "profile": {
+    "name": "卡子大丸",
+    "titleTop": "卡子",
+    "titleBottom": "大丸",
+    "urlPill": "link3.cc/maxkazi",
+    "stampText": "GAME\nRESOURCE\nHUB",
+    "handle": "by: maxkazi",
+    "role": "GAME RESOURCE HUB",
+    "bio": "单机 · 安卓 · 怀旧 · 模拟器 · 工具\n分享精品游戏全合集，觉得有用就分享给你的好友吧 ↓",
+    "footer": "made with care by 大丸 · 2026"
+  },
+  "socials": [
+    { "label": "哔哩哔哩 ↗", "url": "https://example.com/bilibili" },
+    { "label": "YouTube ↗", "url": "https://example.com/youtube" },
+    { "label": "Telegram ↗", "url": "https://example.com/telegram" },
+    { "label": "邮箱 ↗", "url": "mailto:hello@example.com" }
+  ],
+  "links": [
+    { "title": "单机游戏合集", "desc": "PC 单机游戏资源 · 绿色版 / 完整版", "url": "https://example.com/pc-games" },
+    { "title": "安卓手游资源", "desc": "安卓 APK、修改版与实用手游", "url": "https://example.com/android-games" },
+    { "title": "怀旧经典游戏", "desc": "红白机 · 街机 · 掌机经典 ROM", "url": "https://example.com/retro-games" },
+    { "title": "模拟器与工具", "desc": "常用模拟器、游戏工具一站式下载", "url": "https://example.com/emulators" },
+    { "title": "全部资源目录", "desc": "按分类浏览完整资源清单", "url": "https://example.com/all-resources" },
+    { "title": "关注获取更新", "desc": "新资源发布第一时间通知", "url": "https://example.com/follow" }
+  ]
+}
