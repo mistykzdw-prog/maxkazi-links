@@ -1,22 +1,21 @@
 # ============================================================
-# 后台配置：部署后请替换下面这处占位符
-#   YOUR_GITHUB_OAUTH_CLIENT_ID  -> GitHub OAuth App 的 Client ID
-# 仓库已填为 mistykzdw-prog/maxkazi-links，无需再改。
-# 具体步骤见文末说明。
+# 后台配置：部署 OAuth 代理后，替换下面的 PROXY_URL 占位符。
+# 仓库已填好；认证走 Cloudflare Worker OAuth 代理，不用 app_id / pkce。
+# 完整步骤见文末说明。
 # ============================================================
 
 backend:
   name: github
   repo: mistykzdw-prog/maxkazi-links
   branch: main
-  auth_type: pkce
-  app_id: YOUR_GITHUB_OAUTH_CLIENT_ID
+  base_url: PROXY_URL
+  auth_endpoint: auth
 
 # 上传图片会提交到仓库的 images 目录（当前表单未启用图片上传，保留备用）
 media_folder: "images"
 public_folder: "/images"
 
-site_url: ""
+site_url: "https://x.maxdw.de5.net"
 
 collections:
   - name: "site"
@@ -65,10 +64,21 @@ collections:
               - { label: "链接地址", name: "url", widget: string }
 
 # ============================================================
-# GitHub OAuth App 设置步骤：
-# 1. GitHub -> Settings -> Developer settings -> OAuth Apps -> New OAuth App
-# 2. Application name 随意；Homepage URL 填 https://你的域名/
-# 3. Authorization callback URL 填 https://你的域名/admin/
-# 4. 注册后把 Client ID 填到上面的 app_id
-# 5. 如需别人也能登录后台，到 Settings -> Git 里把对应账号加为仓库协作者
+# 启用后台步骤（OAuth 代理方案）：
+# 1. Cloudflare 控制台 -> Workers & Pages -> Create Worker，名字随意
+#    （如 decap-oauth-proxy），把工作区根目录的 oauth-proxy.js 全部内容
+#    粘贴进在线编辑器并部署，得到代理地址，如
+#    https://decap-oauth-proxy.<你的账号>.workers.dev
+# 2. 该 Worker -> Settings -> Variables and Secrets，添加两个 Secret：
+#      GITHUB_OAUTH_ID     = GitHub OAuth App 的 Client ID
+#      GITHUB_OAUTH_SECRET = GitHub OAuth App 的 Client Secret
+# 3. GitHub -> Settings -> Developer settings -> OAuth Apps -> New OAuth App：
+#      Application name 随意
+#      Homepage URL = 代理地址（如 https://decap-oauth-proxy.xxx.workers.dev/）
+#      Authorization callback URL = 代理地址 + /callback
+#    （注意：这里填的是代理地址，不是站点域名，也不是 /admin/）
+# 4. 把上面第 1 步得到的代理地址（不带末尾斜杠）替换本文件顶部的 PROXY_URL
+# 5. 把本文件上传到仓库，等待 Cloudflare Pages 重新部署
+# 6. 访问 https://x.maxdw.de5.net/admin/ 用 GitHub 账号登录
+# 如需别人也能登录，到仓库 Settings -> Collaborators 加对方为协作者。
 # ============================================================
