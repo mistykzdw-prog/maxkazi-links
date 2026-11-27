@@ -1,5 +1,5 @@
 # ============================================================
-# 后台配置：部署 OAuth 代理后，替换下面的 https://snowy-shadow-f6d9.misty-kzdw.workers.dev 占位符。
+# 后台配置：部署 OAuth 代理后，替换下面的 PROXY_URL 占位符。
 # 仓库已填好；认证走 Cloudflare Worker OAuth 代理，不用 app_id / pkce。
 # 完整步骤见文末说明。
 # ============================================================
@@ -8,7 +8,7 @@ backend:
   name: github
   repo: mistykzdw-prog/maxkazi-links
   branch: main
-  base_url: PROXY_URL
+  base_url: https://snowy-shadow-f6d9.misty-kzdw.workers.dev
   auth_endpoint: auth
 
 # 上传图片会提交到仓库的 images 目录（当前表单未启用图片上传，保留备用）
